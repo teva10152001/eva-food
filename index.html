@@ -496,11 +496,19 @@
       const m = emptyState();
       m.goals = (b.goalsUpdatedAt||0)>=(a.goalsUpdatedAt||0) ? {...DEFAULT_GOALS,...b.goals} : {...DEFAULT_GOALS,...a.goals};
       m.goalsUpdatedAt = Math.max(a.goalsUpdatedAt||0, b.goalsUpdatedAt||0);
-      m.customQuickFoods = (b.customQuickFoodsUpdatedAt||0)>=(a.customQuickFoodsUpdatedAt||0) ? (b.customQuickFoods||[]) : (a.customQuickFoods||[]);
-      m.customQuickFoodsUpdatedAt = Math.max(a.customQuickFoodsUpdatedAt||0, b.customQuickFoodsUpdatedAt||0);
       const del = {};
       Object.keys(a.deletedItemIds||{}).concat(Object.keys(b.deletedItemIds||{})).forEach(id=>{ del[id]=Math.max(Number((a.deletedItemIds||{})[id])||0, Number((b.deletedItemIds||{})[id])||0); });
       m.deletedItemIds = del;
+      const tagMap = new Map(), fbTagTs = Math.max(a.customQuickFoodsUpdatedAt||0, b.customQuickFoodsUpdatedAt||0);
+      [...(a.customQuickFoods||[]), ...(b.customQuickFoods||[])].forEach(it=>{
+        if(!it || !it.name) return;
+        const tid = String(it.id || ('qf_' + it.name)), ts = Number(it.updatedAt || it.createdAt || fbTagTs || 0);
+        if(del[tid] && del[tid] >= ts) return;
+        const prev = tagMap.get(tid);
+        if(!prev || ts >= Number(prev.updatedAt || prev.createdAt || 0)) tagMap.set(tid, { ...it, id: tid, updatedAt: ts });
+      });
+      m.customQuickFoods = Array.from(tagMap.values()).sort((x,y)=>(x.createdAt||0)-(y.createdAt||0));
+      m.customQuickFoodsUpdatedAt = fbTagTs;
       const dates = new Set([...Object.keys(a.logs||{}), ...Object.keys(b.logs||{})]);
       dates.forEach(d=>{
         const la = (a.logs||{})[d], lb = (b.logs||{})[d], meals = {};
@@ -553,11 +561,19 @@
       isSyncing = true; updateSyncUI('syncing');
       try{
         let res;
+        const sep = syncConfig.endpoint.includes('?')?'&':'?';
+        const getUrl = syncConfig.passcode ? `${syncConfig.endpoint}${sep}passcode=${encodeURIComponent(syncConfig.passcode)}&t=${Date.now()}` : `${syncConfig.endpoint}${sep}t=${Date.now()}`;
         if(mode==='pull'){
-          const sep = syncConfig.endpoint.includes('?')?'&':'?';
-          const url = syncConfig.passcode ? `${syncConfig.endpoint}${sep}passcode=${encodeURIComponent(syncConfig.passcode)}&t=${Date.now()}` : `${syncConfig.endpoint}${sep}t=${Date.now()}`;
-          res = await fetch(url, { redirect:'follow' });
+          res = await fetch(getUrl, { redirect:'follow' });
         }else{
+          try{
+            const preRes = await fetch(getUrl, { redirect:'follow' });
+            const preData = await preRes.json();
+            if(preData && preData.ok && preData.state){
+              appState = mergeStates(appState, preData.state);
+              appState.customQuickFoodsUpdatedAt = Math.max(appState.customQuickFoodsUpdatedAt||0, Date.now());
+            }
+          }catch(_){}
           const payloadState = syncConfig.includePhotos!==false ? appState : stripPhotos(appState);
           res = await fetch(syncConfig.endpoint, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({ passcode:syncConfig.passcode||'', state:payloadState }) });
         }
@@ -665,14 +681,22 @@
         b.textContent=`+ ${it.name} (P${it.protein}g)`; b.onclick=()=>{ addFood(activeMeal,it); toast(`已加入 ${it.name}`); }; box.appendChild(b);
       });
       (appState.customQuickFoods||[]).forEach((it,idx)=>{
-        const b=document.createElement('button'); b.type='button'; b.className='quick-food-btn'; b.style.borderColor='var(--apricot-200)';
+        const wrap=document.createElement('div'); wrap.style.cssText='display:inline-flex;align-items:stretch;border-radius:11px;overflow:hidden;border:1px solid var(--apricot-200);background:#fff;';
+        const b=document.createElement('button'); b.type='button'; b.className='quick-food-btn'; b.style.cssText='border:none;border-radius:0;';
         b.textContent=`★ ${it.name} (P${it.protein}g)`; b.onclick=()=>{ addFood(activeMeal,it); toast(`已加入 ${it.name}`); };
-        b.oncontextmenu=(e)=>{ e.preventDefault(); appState.customQuickFoods.splice(idx,1); appState.customQuickFoodsUpdatedAt=Date.now(); persist(true); renderQuickTags(); };
-        box.appendChild(b);
+        const del=document.createElement('button'); del.type='button'; del.textContent='×'; del.title='刪除自訂標籤';
+        del.style.cssText='padding:0 7px;background:var(--apricot-50);color:var(--apricot-600);font-weight:700;';
+        del.onclick=()=>{
+          const now=Date.now(), removed=appState.customQuickFoods.splice(idx,1)[0];
+          if(removed) appState.deletedItemIds[String(removed.id||('qf_'+removed.name))]=now;
+          appState.customQuickFoodsUpdatedAt=now; persist(true); renderQuickTags(); toast('已移除自訂標籤');
+        };
+        wrap.appendChild(b); wrap.appendChild(del); box.appendChild(wrap);
       });
     }
 
     function renderAll(){
+      renderQuickTags();
       document.getElementById('date-picker').value=currentDateStr;
       const today=fmtDate(new Date());
       document.getElementById('date-badge').textContent = currentDateStr===today?'今日':currentDateStr;
@@ -818,7 +842,7 @@
       };
 
       document.getElementById('toggle-add-tag-btn').onclick=()=>document.getElementById('add-custom-tag-form').classList.toggle('hidden');
-      document.getElementById('add-custom-tag-form').onsubmit=e=>{ e.preventDefault(); appState.customQuickFoods.push({ name:document.getElementById('new-tag-name').value.trim(), kcal:Number(document.getElementById('new-tag-kcal').value)||0, protein:Number(document.getElementById('new-tag-protein').value)||0, carbs:0, fat:0, fiber:Number(document.getElementById('new-tag-fiber').value)||0, tag:'好消化' }); appState.customQuickFoodsUpdatedAt=Date.now(); persist(true); renderQuickTags(); e.target.reset(); e.target.classList.add('hidden'); toast('已新增標籤'); };
+      document.getElementById('add-custom-tag-form').onsubmit=e=>{ e.preventDefault(); const now=Date.now(); appState.customQuickFoods.push({ id:'qf_'+now.toString(36)+'_'+Math.random().toString(36).slice(2,6), name:document.getElementById('new-tag-name').value.trim(), kcal:Number(document.getElementById('new-tag-kcal').value)||0, protein:Number(document.getElementById('new-tag-protein').value)||0, carbs:0, fat:0, fiber:Number(document.getElementById('new-tag-fiber').value)||0, tag:'好消化', createdAt:now, updatedAt:now }); appState.customQuickFoodsUpdatedAt=now; persist(true); renderQuickTags(); e.target.reset(); e.target.classList.add('hidden'); toast('已新增標籤並同步'); };
       const calc=()=>{ const raw=document.getElementById('food-name').value.trim(); if(!raw) return; const est=estimateLocal(raw); document.getElementById('food-kcal').value=est.kcal; document.getElementById('food-protein').value=est.protein; document.getElementById('food-carbs').value=est.carbs; document.getElementById('food-fat').value=est.fat; document.getElementById('food-fiber').value=est.fiber; document.getElementById('food-tag').value=est.tag; document.getElementById('text-postop-tip-text').textContent=est.tip; document.getElementById('text-postop-tip-bar').classList.remove('hidden'); toast('已估算營養成分 ✨'); };
       document.getElementById('auto-calc-text-btn').onclick=calc;
       document.getElementById('custom-food-form').onsubmit=e=>{ e.preventDefault(); const n=document.getElementById('food-name').value.trim(); if(!n)return; if(!document.getElementById('food-kcal').value&&!document.getElementById('food-protein').value)calc(); addFood(activeMeal,{ name:n, kcal:Number(document.getElementById('food-kcal').value)||0, protein:Number(document.getElementById('food-protein').value)||0, carbs:Number(document.getElementById('food-carbs').value)||0, fat:Number(document.getElementById('food-fat').value)||0, fiber:Number(document.getElementById('food-fiber').value)||0, tag:document.getElementById('food-tag').value }); e.target.reset(); document.getElementById('text-postop-tip-bar').classList.add('hidden'); toast('已加入紀錄'); };
