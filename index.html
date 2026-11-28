@@ -13,10 +13,10 @@
   <style>
     :root {
       --oat-50:#F8F6F2; --oat-100:#F1EDE5; --oat-200:#E5DDD0; --oat-300:#D4C7B4; --oat-800:#4E473F; --oat-900:#2F2A25;
-      --sage-50:#F2F6F3; --sage-100:#E1EAE4; --sage-200:#C4D6CA; --sage-400:#7C9885; --sage-500:#688572; --sage-600:#536D5C; --sage-700:#42574A;
+      --sage-50:#F2F6F3; --sage-100:#E1EAE4; --sage-200:#C4D6CA; --sage-300:#A1BCA9; --sage-400:#7C9885; --sage-500:#688572; --sage-600:#536D5C; --sage-700:#42574A;
       --apricot-50:#FDF6F2; --apricot-100:#FAE9DF; --apricot-200:#F3D1BE; --apricot-400:#E09F7D; --apricot-500:#D18762; --apricot-600:#B86E4A;
-      --amber-100:#FEF3C7; --amber-700:#B45309; --amberwarm-500:#D19A42;
-      --sky-50:#F0F7FA; --sky-100:#DFF0F7; --sky-200:#BCE0EE; --sky-800:#2C5E75; --skycalm-500:#5D8DA5;
+      --amberwarm-500:#D19A42;
+      --sky-50:#F0F7FA; --sky-200:#BCE0EE; --sky-800:#2C5E75; --skycalm-500:#5D8DA5;
       --danger-50:#FEF2F2; --danger-600:#DC2626;
       --shadow-soft:0 8px 30px -6px rgba(78,71,63,.07); --shadow-xs:0 1px 3px rgba(78,71,63,.06);
     }
@@ -25,6 +25,7 @@
     @media(min-width:640px){body{padding-bottom:0}}
     button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
     button{cursor:pointer;border:none;background:transparent;padding:0}
+    button:disabled{opacity:.55;cursor:not-allowed}
     .container{width:100%;max-width:1100px;margin:0 auto;padding:0 14px}
     @media(min-width:640px){.container{padding:0 24px}}
     .site-header{position:sticky;top:0;z-index:30;background:rgba(248,246,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--oat-200)}
@@ -44,6 +45,7 @@
     .btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:12px;background:#fff;border:1px solid var(--oat-200);font-size:12px;font-weight:600}
     .btn-secondary:hover{background:var(--sage-50)}
     .btn-apricot{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;border-radius:12px;background:var(--apricot-500);color:#fff;font-size:12.5px;font-weight:600}
+    .btn-apricot:hover{background:var(--apricot-600)}
     .btn-danger-soft{padding:7px 11px;border-radius:11px;background:var(--danger-50);color:var(--danger-600);font-size:12px;font-weight:600}
     .sync-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;background:#fff;border:1px solid var(--sage-200);color:var(--sage-700);font-size:12px;font-weight:600}
     .sync-dot{width:8px;height:8px;border-radius:999px;background:var(--sage-400)}
@@ -70,6 +72,9 @@
     .meal-tab-btn.active{background:#fff;color:var(--sage-700);font-weight:700;box-shadow:var(--shadow-xs)}
     .quick-food-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:11px;background:#fff;border:1px solid var(--sage-200);font-size:12px;font-weight:600}
     .quick-food-btn:hover{background:var(--sage-400);color:#fff}
+    .photo-box{background:linear-gradient(90deg,rgba(253,246,242,.92),#fff,rgba(242,246,243,.85));border:1px solid var(--apricot-200);border-radius:16px;padding:14px}
+    .photo-box-top{display:flex;flex-direction:column;gap:10px}
+    @media(min-width:640px){.photo-box-top{flex-direction:row;align-items:center;justify-content:space-between}}
     .input-ctrl{width:100%;padding:8px 11px;border-radius:11px;background:#fff;border:1px solid var(--oat-300);font-size:13.5px;outline:none}
     .input-ctrl:focus{border-color:var(--sage-500)}
     .meals-grid{display:grid;grid-template-columns:1fr;gap:12px}
@@ -77,6 +82,7 @@
     .meal-card{border:1px solid var(--oat-200);border-radius:14px;padding:13px;background:rgba(248,246,242,.6)}
     .meal-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
     .meal-item{background:#fff;border:1px solid var(--oat-200);border-radius:11px;padding:9px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .meal-thumb{width:44px;height:44px;border-radius:9px;object-fit:cover;border:1px solid var(--oat-200);flex-shrink:0;cursor:zoom-in}
     .water-wave-container{position:relative;overflow:hidden;background:#EDF4F7;border-radius:16px;height:160px;border:1px solid var(--sky-200);display:flex;align-items:center;justify-content:center}
     .water-fill{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,#8BB8CE,#6497B1);transition:height .5s ease}
     .care-grid{display:grid;grid-template-columns:1fr;gap:9px}
@@ -93,6 +99,8 @@
     .modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(47,42,37,.45);display:none;align-items:center;justify-content:center;padding:14px}
     .modal-backdrop.open{display:flex}
     .modal-panel{background:#fff;border-radius:20px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;padding:18px}
+    .spinner{width:18px;height:18px;border:2px solid var(--sage-400);border-top-color:transparent;border-radius:999px;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
     .toast-container{position:fixed;bottom:76px;right:14px;z-index:80;display:flex;flex-direction:column;gap:6px;pointer-events:none}
     @media(min-width:640px){.toast-container{bottom:20px}}
     .toast{background:#2F2A25;color:#fff;padding:10px 14px;border-radius:12px;font-size:12.5px;font-weight:600}
@@ -147,9 +155,7 @@
             <div class="kpi-box"><div style="font-size:11px;opacity:.7;">休養進度</div><strong id="recovery-pct-badge" style="font-size:16px;">48%</strong></div>
           </div>
         </div>
-        <div>
-          <div class="progress-track"><div id="recovery-progress-bar" class="progress-fill" style="width:48%;background:linear-gradient(90deg,#7C9885,#D18762);"></div></div>
-        </div>
+        <div><div class="progress-track"><div id="recovery-progress-bar" class="progress-fill" style="width:48%;background:linear-gradient(90deg,#7C9885,#D18762);"></div></div></div>
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--oat-200);padding-top:10px;">
           <span style="font-size:12px;opacity:.8;">💛 這一個月不追求熱量赤字，給足營養就是最好的照顧！</span>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
@@ -216,6 +222,63 @@
             <input type="number" id="new-tag-fiber" class="input-ctrl" placeholder="纖維(g)" min="0" step="0.1" value="0" />
             <button type="submit" class="btn-primary">存標籤</button>
           </form>
+        </div>
+
+        <!-- 📷 拍照 / 上傳餐點判斷畫面 -->
+        <div class="photo-box">
+          <div class="photo-box-top">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:40px;height:40px;border-radius:12px;background:var(--apricot-400);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">📷</div>
+              <div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                  <strong style="font-size:14px;">拍照 / 上傳餐點 AI 估熱量</strong>
+                  <span id="ai-mode-badge" class="badge badge-apricot" style="font-size:11px;">照片留存・本地/AI雙引擎</span>
+                </div>
+                <p style="margin:2px 0 0;font-size:12px;opacity:.76;">拍下<strong id="photo-meal-target-label" style="color:var(--sage-700);">早餐</strong>或從相簿選擇，跳出判斷卡片可修改重算或自動辨識（可在「跨裝置同步」填入免費 Gemini Key）</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="file" id="meal-camera-input" accept="image/*" capture="environment" class="hidden" />
+              <input type="file" id="meal-gallery-input" accept="image/*" class="hidden" />
+              <button type="button" id="trigger-camera-btn" class="btn-apricot" style="flex:1;">📸 立即拍照</button>
+              <button type="button" id="trigger-gallery-btn" class="btn-secondary" style="flex:1;border-color:var(--apricot-200);color:var(--apricot-600);">🖼️ 從相簿選擇</button>
+            </div>
+          </div>
+
+          <div id="ai-photo-loading" class="hidden" style="margin-top:12px;padding:12px;border-radius:12px;background:#fff;border:1px solid var(--sage-200);display:flex;align-items:center;justify-content:center;gap:10px;">
+            <div class="spinner"></div>
+            <span style="font-size:12.5px;font-weight:600;color:var(--sage-700);">正在處理餐點照片與辨識成分，請稍候...</span>
+          </div>
+
+          <div id="ai-photo-preview-card" class="hidden" style="margin-top:12px;background:#fff;border:1px solid var(--sage-300);border-radius:14px;padding:13px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--oat-100);">
+              <strong style="font-size:12.5px;color:var(--sage-700);">✨ 拍照／上傳餐點判斷結果（可修改品項重算或微調後加入）</strong>
+              <button type="button" id="close-ai-preview-btn" style="font-size:12px;opacity:.65;">✕ 取消</button>
+            </div>
+            <div class="grid-12" style="gap:12px;">
+              <div class="col-5">
+                <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--oat-200);background:var(--oat-50);">
+                  <img id="ai-preview-img" src="" alt="餐點預覽" style="width:100%;height:160px;object-fit:cover;display:block;" />
+                  <button type="button" id="reupload-photo-btn" style="position:absolute;bottom:7px;right:7px;padding:4px 9px;border-radius:8px;background:rgba(47,42,37,.78);color:#fff;font-size:11px;">重選照片</button>
+                </div>
+                <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--sage-50);font-size:11.5px;color:var(--sage-700);">🩺 <span id="ai-postop-note-text">溫和好消化，適合術後修復期享用。</span></div>
+              </div>
+              <div class="col-7" style="display:flex;flex-direction:column;gap:9px;">
+                <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                  <input type="text" id="ai-food-name" class="input-ctrl" style="flex:1;min-width:150px;font-weight:600;" placeholder="輸入或修正餐點名稱" />
+                  <button type="button" id="recalc-ai-photo-name-btn" class="btn-secondary" style="background:var(--sage-100);color:var(--sage-700);">✨ 依品項重算</button>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:7px;">
+                  <div><label style="font-size:11px;color:var(--apricot-600);">熱量 kcal</label><input type="number" id="ai-food-kcal" class="input-ctrl" min="0" /></div>
+                  <div><label style="font-size:11px;color:var(--sage-700);">蛋白 g</label><input type="number" id="ai-food-protein" class="input-ctrl" min="0" step="0.1" /></div>
+                  <div><label style="font-size:11px;">碳水 g</label><input type="number" id="ai-food-carbs" class="input-ctrl" min="0" step="0.1" /></div>
+                  <div><label style="font-size:11px;">脂肪 g</label><input type="number" id="ai-food-fat" class="input-ctrl" min="0" step="0.1" /></div>
+                  <div><label style="font-size:11px;">纖維 g</label><input type="number" id="ai-food-fiber" class="input-ctrl" min="0" step="0.1" /></div>
+                </div>
+                <button type="button" id="confirm-ai-food-btn" class="btn-primary" style="padding:10px;">✓ 確認加入<span id="confirm-ai-meal-label">早餐</span></button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <form id="custom-food-form" style="background:var(--oat-50);border:1px solid var(--oat-200);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;">
@@ -286,31 +349,43 @@
     <button type="button" class="mobile-nav-btn" id="mobile-sync-btn"><span>☁️</span><span>同步</span></button>
   </nav>
 
-  <!-- 跨裝置同步彈窗 -->
+  <!-- 跨裝置同步與 AI 設定彈窗 -->
   <div id="sync-modal" class="modal-backdrop">
     <div class="modal-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--oat-100);padding-bottom:10px;margin-bottom:12px;">
-        <strong>☁️ 手機與電腦跨裝置同步中心</strong>
+        <strong>☁️ 跨裝置同步與 AI 拍照設定</strong>
         <button type="button" data-close-modal="sync-modal">✕</button>
       </div>
-      <form id="cloud-sync-form" style="display:flex;flex-direction:column;gap:10px;">
+      <form id="cloud-sync-form" style="display:flex;flex-direction:column;gap:9px;">
         <label style="font-size:12px;font-weight:600;">Google Apps Script 網頁應用程式網址</label>
         <input type="url" id="sync-endpoint-input" class="input-ctrl" placeholder="https://script.google.com/macros/s/....../exec" />
         <label style="font-size:12px;font-weight:600;">同步密鑰（選填）</label>
         <input type="text" id="sync-passcode-input" class="input-ctrl" placeholder="若未設定請留空" />
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;"><input type="checkbox" id="sync-include-photos" checked />同步餐點縮圖到 Google 試算表</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="submit" class="btn-primary" style="flex:1;">☁️ 儲存並雙向同步</button>
           <button type="button" id="manual-sync-now-btn" class="btn-secondary">🔄 立即同步</button>
           <button type="button" id="disconnect-sync-btn" class="btn-danger-soft hidden">中斷</button>
         </div>
       </form>
-      <div id="pairing-link-box" class="hidden" style="margin-top:12px;padding:12px;border-radius:12px;background:var(--apricot-50);border:1px solid var(--apricot-200);">
+      <div id="pairing-link-box" class="hidden" style="margin-top:11px;padding:11px;border-radius:12px;background:var(--apricot-50);border:1px solid var(--apricot-200);">
         <strong style="font-size:12.5px;color:var(--apricot-600);">📲 步驟 3：一鍵綁定手機 / 電腦</strong>
-        <p style="margin:4px 0 8px;font-size:12px;">複製下方綁定連結傳到 LINE，用手機點開（記得改用 Safari / Chrome 開啟），再加入主畫面即可！</p>
+        <p style="margin:3px 0 8px;font-size:11.5px;">複製下方連結傳到 LINE，用手機點開（改用 Safari / Chrome 開啟）再加入主畫面即可！</p>
         <button type="button" id="copy-pairing-link-btn" class="btn-apricot" style="width:100%;">📋 複製跨裝置綁定連結</button>
       </div>
-      <div style="margin-top:12px;padding:10px;border-radius:12px;background:var(--oat-50);font-size:12px;">
-        <strong>💬 或使用 LINE 文字同步碼 / JSON 備份</strong>
+
+      <!-- Gemini API Key 設定區 -->
+      <div style="margin-top:12px;padding:11px;border-radius:12px;background:var(--sage-50);border:1px solid var(--sage-200);font-size:12px;">
+        <strong>🤖 Gemini AI 拍照看圖辨識設定（選填，僅存本機）</strong>
+        <p style="margin:3px 0 7px;font-size:11.5px;opacity:.8;">填入免費 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--sage-700);font-weight:700;">Google AI Studio Key</a> 後，拍照會自動看圖估熱量；不填也可保留照片並輸入名稱重算。</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <input type="password" id="gemini-api-key-input" class="input-ctrl" style="flex:1;min-width:160px;" placeholder="AIzaSy..." />
+          <button type="button" id="save-ai-settings-btn" class="btn-primary">儲存 Key</button>
+        </div>
+      </div>
+
+      <div style="margin-top:11px;padding:10px;border-radius:12px;background:var(--oat-50);font-size:12px;">
+        <strong>💬 文字同步碼 / CSV 報表</strong>
         <textarea id="sync-code-textarea" rows="2" class="input-ctrl" style="margin:6px 0;font-family:monospace;font-size:11px;" placeholder="在此貼上同步碼..."></textarea>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" id="generate-sync-code-btn" class="btn-secondary" style="flex:1;">產生並複製同步碼</button>
@@ -318,7 +393,7 @@
           <button type="button" id="export-csv-btn" class="btn-secondary" style="width:100%;">📊 匯出 Excel 報表 (.csv)</button>
         </div>
       </div>
-      <p id="sync-detail-status" style="margin:10px 0 0;font-size:11.5px;opacity:.75;"></p>
+      <p id="sync-detail-status" style="margin:9px 0 0;font-size:11.5px;opacity:.75;"></p>
     </div>
   </div>
 
@@ -359,6 +434,15 @@
     <div class="modal-panel">
       <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><strong>📜 完整歷史紀錄</strong><button type="button" data-close-modal="history-modal">✕</button></div>
       <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="background:var(--oat-50);"><th style="padding:7px;text-align:left;">日期</th><th>蛋白</th><th>熱量</th><th>纖維</th><th>飲水</th><th>筆數</th></tr></thead><tbody id="history-table-body"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- 照片放大檢視彈窗 -->
+  <div id="photo-lightbox-modal" class="modal-backdrop">
+    <div class="modal-panel" style="max-width:420px;text-align:center;">
+      <img id="lightbox-img" src="" alt="餐點照片" style="width:100%;max-height:68vh;object-fit:contain;border-radius:12px;" />
+      <p id="lightbox-caption" style="margin:8px 0;font-weight:700;"></p>
+      <button type="button" class="btn-secondary" data-close-modal="photo-lightbox-modal">關閉預覽</button>
     </div>
   </div>
 
@@ -403,7 +487,7 @@
     ];
     const MEAL_NAMES = { breakfast:'早餐', lunch:'午餐', dinner:'晚餐', snack:'點心／補給' };
     const DEFAULT_GOALS = { protein:85, calories:1650, fiber:25, water:2000 };
-    const STATE_KEY = 'eva_postop_state_v3', SYNC_KEY = 'eva_postop_sync_cfg_v3';
+    const STATE_KEY = 'eva_postop_state_v3', SYNC_KEY = 'eva_postop_sync_cfg_v3', AI_KEY = 'eva_postop_ai_settings_v3';
 
     function genId(){ return 'm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7); }
     function emptyState(){ return { version:3, goals:{...DEFAULT_GOALS}, goalsUpdatedAt:0, customQuickFoods:[], customQuickFoodsUpdatedAt:0, deletedItemIds:{}, logs:{} }; }
@@ -425,7 +509,11 @@
           ([...(la?.meals?.[mk]||[]), ...(lb?.meals?.[mk]||[])]).forEach(it=>{
             if(!it) return; const id=String(it.id), ts=Number(it.updatedAt||it.createdAt||0);
             if(del[id] && del[id]>=ts) return;
-            if(!map.has(id) || ts>=Number(map.get(id).updatedAt||map.get(id).createdAt||0)) map.set(id, it);
+            const cur = map.get(id);
+            if(!cur || ts>=Number(cur.updatedAt||cur.createdAt||0)){
+              const copy = {...it}; if(!copy.photoThumb && cur?.photoThumb) copy.photoThumb = cur.photoThumb;
+              map.set(id, copy);
+            }
           });
           meals[mk] = Array.from(map.values()).sort((x,y)=>(x.createdAt||0)-(y.createdAt||0));
         });
@@ -438,7 +526,8 @@
 
     let appState = (()=>{ try{ return mergeStates(emptyState(), JSON.parse(localStorage.getItem(STATE_KEY)||'{}')); }catch(_){ return emptyState(); } })();
     let syncConfig = (()=>{ try{ return JSON.parse(localStorage.getItem(SYNC_KEY)||'{}'); }catch(_){ return {}; } })();
-    let syncTimer = null, isSyncing = false, lastSyncedAt = null;
+    let aiConfig = (()=>{ try{ return JSON.parse(localStorage.getItem(AI_KEY)||'{}'); }catch(_){ return {}; } })();
+    let syncTimer = null, isSyncing = false, lastSyncedAt = null, currentPhotoThumbUrl = '';
     let currentDateStr = (()=>{ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; })();
     let activeMeal = 'breakfast';
 
@@ -446,10 +535,16 @@
     function fmtDate(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
     function diffDays(a,b){ return Math.round((parseDate(b)-parseDate(a))/86400000); }
     function esc(s){ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-    function toast(msg){ const box=document.getElementById('toast-container'), el=document.createElement('div'); el.className='toast'; el.textContent=msg; box.appendChild(el); setTimeout(()=>el.remove(),2600); }
+    function toast(msg){ const box=document.getElementById('toast-container'), el=document.createElement('div'); el.className='toast'; el.textContent=msg; box.appendChild(el); setTimeout(()=>el.remove(),2800); }
+
+    function stripPhotos(st){
+      const c = JSON.parse(JSON.stringify(st));
+      Object.values(c.logs||{}).forEach(l=>['breakfast','lunch','dinner','snack'].forEach(mk=>(l.meals?.[mk]||[]).forEach(i=>delete i.photoThumb)));
+      return c;
+    }
 
     function persist(cloud=true){
-      try{ localStorage.setItem(STATE_KEY, JSON.stringify(appState)); }catch(_){}
+      try{ localStorage.setItem(STATE_KEY, JSON.stringify(appState)); }catch(_){ try{ localStorage.setItem(STATE_KEY, JSON.stringify(stripPhotos(appState))); }catch(__){} }
       if(cloud && syncConfig.endpoint){ clearTimeout(syncTimer); syncTimer=setTimeout(()=>syncWithCloud('both',true),1000); }
     }
 
@@ -463,7 +558,8 @@
           const url = syncConfig.passcode ? `${syncConfig.endpoint}${sep}passcode=${encodeURIComponent(syncConfig.passcode)}&t=${Date.now()}` : `${syncConfig.endpoint}${sep}t=${Date.now()}`;
           res = await fetch(url, { redirect:'follow' });
         }else{
-          res = await fetch(syncConfig.endpoint, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({ passcode:syncConfig.passcode||'', state:appState }) });
+          const payloadState = syncConfig.includePhotos!==false ? appState : stripPhotos(appState);
+          res = await fetch(syncConfig.endpoint, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({ passcode:syncConfig.passcode||'', state:payloadState }) });
         }
         const data = await res.json();
         if(!data.ok) throw new Error(data.error||'同步失敗');
@@ -476,6 +572,7 @@
 
     function updateSyncUI(st, err){
       const lbl=document.getElementById('sync-status-label'), box=document.getElementById('pairing-link-box'), det=document.getElementById('sync-detail-status'), dis=document.getElementById('disconnect-sync-btn');
+      document.getElementById('ai-mode-badge').textContent = aiConfig.apiKey ? '✨ Gemini AI 辨識已啟用' : '照片留存・本地/AI雙引擎';
       if(!syncConfig.endpoint){ lbl.textContent='跨裝置同步'; box.classList.add('hidden'); dis.classList.add('hidden'); det.textContent='目前為本機儲存模式。'; return; }
       box.classList.remove('hidden'); dis.classList.remove('hidden');
       if(st==='syncing'){ lbl.textContent='同步中...'; det.textContent='正在與 Google 試算表同步...'; }
@@ -489,8 +586,46 @@
       try{
         let b64 = h.slice(6).replace(/-/g,'+').replace(/_/g,'/'); while(b64.length%4) b64+='=';
         const p = JSON.parse(decodeURIComponent(escape(atob(b64))));
-        if(p && p.e){ syncConfig={endpoint:p.e, passcode:p.p||''}; localStorage.setItem(SYNC_KEY, JSON.stringify(syncConfig)); history.replaceState(null,'',location.pathname+location.search); toast('🎉 已自動綁定跨裝置同步！'); return true; }
+        if(p && p.e){ syncConfig={endpoint:p.e, passcode:p.p||'', includePhotos:p.ph!==0}; localStorage.setItem(SYNC_KEY, JSON.stringify(syncConfig)); history.replaceState(null,'',location.pathname+location.search); toast('🎉 已自動綁定跨裝置同步！'); return true; }
       }catch(_){} return false;
+    }
+
+    function compressMealImage(file){
+      return new Promise((resolve, reject)=>{
+        const r = new FileReader();
+        r.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            try{
+              const resize = (maxDim, q) => {
+                const c = document.createElement('canvas'); let w=img.width, h=img.height;
+                if(w>maxDim || h>maxDim){ if(w>h){ h=Math.round(h*maxDim/w); w=maxDim; } else { w=Math.round(w*maxDim/h); h=maxDim; } }
+                c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h);
+                return c.toDataURL('image/jpeg', q);
+              };
+              const previewUrl = resize(800, 0.78), thumbDataUrl = resize(160, 0.62);
+              resolve({ apiBase64: previewUrl.split(',')[1], thumbDataUrl, previewUrl });
+            }catch(e){ reject(e); }
+          };
+          img.onerror = reject; img.src = ev.target.result;
+        };
+        r.onerror = reject; r.readAsDataURL(file);
+      });
+    }
+
+    async function analyzeMealPhotoWithGemini(base64){
+      if(!aiConfig.apiKey) throw new Error('NO_API_KEY');
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(aiConfig.apiKey)}`;
+      const res = await fetch(url, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          contents:[{ role:'user', parts:[{ text:'你是婦科腹腔鏡術後營養師，請分析這張餐點照片並以繁體中文回傳JSON估算熱量與五大成分及一句術後叮嚀。' },{ inlineData:{ mimeType:'image/jpeg', data:base64 } }] }],
+          generationConfig:{ responseMimeType:'application/json', responseSchema:{ type:'OBJECT', properties:{ foodName:{type:'STRING'}, calories:{type:'NUMBER'}, protein:{type:'NUMBER'}, carbs:{type:'NUMBER'}, fat:{type:'NUMBER'}, fiber:{type:'NUMBER'}, postOpNote:{type:'STRING'} }, required:['foodName','calories','protein','carbs','fat','fiber','postOpNote'] } }
+        })
+      });
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const data = await res.json();
+      return JSON.parse(data.candidates[0].content.parts[0].text);
     }
 
     function getDay(d, create=true){
@@ -571,7 +706,10 @@
         if(!items.length){ ul.innerHTML=`<li style="font-size:12px;opacity:.55;text-align:center;padding:12px;border:1px dashed var(--oat-300);border-radius:10px;">尚未紀錄${MEAL_NAMES[mk]}</li>`; return; }
         items.forEach(it=>{
           const li=document.createElement('li'); li.className='meal-item';
-          li.innerHTML=`<div style="min-width:0;flex:1;"><strong>${esc(it.name)}</strong><div style="font-size:11.5px;opacity:.78;">${Math.round(it.kcal)} kcal · P ${it.protein}g · 纖 ${it.fiber||0}g</div></div><div style="display:flex;gap:4px;"><button type="button" class="dup-btn" style="padding:4px 6px;font-weight:700;">+1</button><button type="button" class="edit-btn" style="padding:4px;">✏️</button><button type="button" class="del-btn" style="padding:4px;color:var(--danger-600);">✕</button></div>`;
+          const thumbHtml = it.photoThumb ? `<img src="${it.photoThumb}" alt="${esc(it.name)}" class="meal-thumb" />` : '';
+          li.innerHTML=`<div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">${thumbHtml}<div style="min-width:0;flex:1;"><strong>${esc(it.name)}</strong><div style="font-size:11.5px;opacity:.78;">${Math.round(it.kcal)} kcal · P ${it.protein}g · 纖 ${it.fiber||0}g</div></div></div><div style="display:flex;gap:4px;"><button type="button" class="dup-btn" style="padding:4px 6px;font-weight:700;">+1</button><button type="button" class="edit-btn" style="padding:4px;">✏️</button><button type="button" class="del-btn" style="padding:4px;color:var(--danger-600);">✕</button></div>`;
+          const imgEl = li.querySelector('.meal-thumb');
+          if(imgEl) imgEl.onclick=()=>{ document.getElementById('lightbox-img').src=it.photoThumb; document.getElementById('lightbox-caption').textContent=`${it.name}（${Math.round(it.kcal)} kcal · P ${it.protein}g）`; document.getElementById('photo-lightbox-modal').classList.add('open'); };
           li.querySelector('.dup-btn').onclick=()=>{ addFood(mk,{...it,id:undefined}); toast('已再加一份'); };
           li.querySelector('.edit-btn').onclick=()=>{
             document.getElementById('edit-food-id').value=it.id; document.getElementById('edit-food-orig-meal').value=mk; document.getElementById('edit-food-meal').value=mk;
@@ -621,7 +759,64 @@
       document.getElementById('prev-day-btn').onclick=()=>{ const d=parseDate(currentDateStr); d.setDate(d.getDate()-1); currentDateStr=fmtDate(d); renderAll(); };
       document.getElementById('next-day-btn').onclick=()=>{ const d=parseDate(currentDateStr); d.setDate(d.getDate()+1); currentDateStr=fmtDate(d); renderAll(); };
       document.getElementById('jump-today-btn').onclick=()=>{ currentDateStr=fmtDate(new Date()); renderAll(); };
-      document.querySelectorAll('.meal-tab-btn').forEach(b=>b.onclick=()=>{ activeMeal=b.dataset.meal; document.querySelectorAll('.meal-tab-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.getElementById('active-meal-label').textContent=MEAL_NAMES[activeMeal]; });
+      document.querySelectorAll('.meal-tab-btn').forEach(b=>b.onclick=()=>{ activeMeal=b.dataset.meal; document.querySelectorAll('.meal-tab-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); const l=MEAL_NAMES[activeMeal]; document.getElementById('active-meal-label').textContent=l; document.getElementById('photo-meal-target-label').textContent=l; document.getElementById('confirm-ai-meal-label').textContent=l; });
+
+      // 📷 拍照 / 相簿事件綁定
+      const camIn=document.getElementById('meal-camera-input'), galIn=document.getElementById('meal-gallery-input');
+      const aiLoad=document.getElementById('ai-photo-loading'), aiCard=document.getElementById('ai-photo-preview-card');
+      document.getElementById('trigger-camera-btn').onclick=()=>{ camIn.value=''; camIn.click(); };
+      document.getElementById('trigger-gallery-btn').onclick=()=>{ galIn.value=''; galIn.click(); };
+      document.getElementById('reupload-photo-btn').onclick=()=>{ galIn.value=''; galIn.click(); };
+      document.getElementById('close-ai-preview-btn').onclick=()=>{ aiCard.classList.add('hidden'); currentPhotoThumbUrl=''; };
+      const handlePhoto = async (file)=>{
+        if(!file) return;
+        aiCard.classList.add('hidden'); aiLoad.classList.remove('hidden');
+        try{
+          const { apiBase64, thumbDataUrl, previewUrl } = await compressMealImage(file);
+          currentPhotoThumbUrl = thumbDataUrl;
+          document.getElementById('ai-preview-img').src = previewUrl;
+          try{
+            const a = await analyzeMealPhotoWithGemini(apiBase64);
+            document.getElementById('ai-food-name').value = a.foodName||'餐點紀錄';
+            document.getElementById('ai-food-kcal').value = Math.round(Number(a.calories)||350);
+            document.getElementById('ai-food-protein').value = Math.round((Number(a.protein)||18)*10)/10;
+            document.getElementById('ai-food-carbs').value = Math.round((Number(a.carbs)||35)*10)/10;
+            document.getElementById('ai-food-fat').value = Math.round((Number(a.fat)||10)*10)/10;
+            document.getElementById('ai-food-fiber').value = Math.round((Number(a.fiber)||4)*10)/10;
+            document.getElementById('ai-postop-note-text').textContent = a.postOpNote||'細嚼慢嚥、補充優質蛋白，有助術後修復。';
+            toast('AI 已完成餐點照片辨識 ✨');
+          }catch(err){
+            document.getElementById('ai-food-name').value = `${MEAL_NAMES[activeMeal]}營養餐點`;
+            document.getElementById('ai-food-kcal').value = 350; document.getElementById('ai-food-protein').value = 20;
+            document.getElementById('ai-food-carbs').value = 38; document.getElementById('ai-food-fat').value = 10; document.getElementById('ai-food-fiber').value = 4;
+            document.getElementById('ai-postop-note-text').textContent = err.message==='NO_API_KEY'
+              ? '已保留照片！可修改餐點名稱點「✨ 依品項重算」，或於右上「跨裝置同步」填入免費 Gemini Key 啟用自動看圖。'
+              : '已保留照片！可修改餐點名稱點「✨ 依品項重算」或手動微調數值。';
+            toast('已載入餐點照片 📷');
+          }
+          aiLoad.classList.add('hidden'); aiCard.classList.remove('hidden');
+        }catch(_){ aiLoad.classList.add('hidden'); toast('圖片處理失敗'); }
+      };
+      camIn.onchange=e=>handlePhoto(e.target.files?.[0]);
+      galIn.onchange=e=>handlePhoto(e.target.files?.[0]);
+      document.getElementById('recalc-ai-photo-name-btn').onclick=()=>{
+        const n=document.getElementById('ai-food-name').value.trim(); if(!n) return toast('請先輸入餐點名稱');
+        const est=estimateLocal(n);
+        document.getElementById('ai-food-kcal').value=est.kcal; document.getElementById('ai-food-protein').value=est.protein;
+        document.getElementById('ai-food-carbs').value=est.carbs; document.getElementById('ai-food-fat').value=est.fat; document.getElementById('ai-food-fiber').value=est.fiber;
+        document.getElementById('ai-postop-note-text').textContent=est.tip;
+        toast('已依名稱重新估算 ✨');
+      };
+      document.getElementById('confirm-ai-food-btn').onclick=()=>{
+        const n=document.getElementById('ai-food-name').value.trim()||`${MEAL_NAMES[activeMeal]}拍照紀錄`;
+        addFood(activeMeal,{
+          name:n, kcal:Number(document.getElementById('ai-food-kcal').value)||0, protein:Number(document.getElementById('ai-food-protein').value)||0,
+          carbs:Number(document.getElementById('ai-food-carbs').value)||0, fat:Number(document.getElementById('ai-food-fat').value)||0, fiber:Number(document.getElementById('ai-food-fiber').value)||0,
+          tag:'AI估熱量', postOpNote:document.getElementById('ai-postop-note-text').textContent.trim(), photoThumb:currentPhotoThumbUrl||''
+        });
+        aiCard.classList.add('hidden'); currentPhotoThumbUrl=''; toast(`已將「${n}」加入${MEAL_NAMES[activeMeal]} 📷`);
+      };
+
       document.getElementById('toggle-add-tag-btn').onclick=()=>document.getElementById('add-custom-tag-form').classList.toggle('hidden');
       document.getElementById('add-custom-tag-form').onsubmit=e=>{ e.preventDefault(); appState.customQuickFoods.push({ name:document.getElementById('new-tag-name').value.trim(), kcal:Number(document.getElementById('new-tag-kcal').value)||0, protein:Number(document.getElementById('new-tag-protein').value)||0, carbs:0, fat:0, fiber:Number(document.getElementById('new-tag-fiber').value)||0, tag:'好消化' }); appState.customQuickFoodsUpdatedAt=Date.now(); persist(true); renderQuickTags(); e.target.reset(); e.target.classList.add('hidden'); toast('已新增標籤'); };
       const calc=()=>{ const raw=document.getElementById('food-name').value.trim(); if(!raw) return; const est=estimateLocal(raw); document.getElementById('food-kcal').value=est.kcal; document.getElementById('food-protein').value=est.protein; document.getElementById('food-carbs').value=est.carbs; document.getElementById('food-fat').value=est.fat; document.getElementById('food-fiber').value=est.fiber; document.getElementById('food-tag').value=est.tag; document.getElementById('text-postop-tip-text').textContent=est.tip; document.getElementById('text-postop-tip-bar').classList.remove('hidden'); toast('已估算營養成分 ✨'); };
@@ -637,13 +832,14 @@
       document.getElementById('export-summary-btn').onclick=async()=>{ const dl=getDay(currentDateStr,false), t=calcTotals(dl), g=appState.goals; const txt=`🌿 Eva術後修復 (${currentDateStr})\n🥩 蛋白 ${t.protein}/${g.protein}g｜熱量 ${t.kcal}/${g.calories}kcal｜纖維 ${t.fiber}/${g.fiber}g\n💧 溫開水 ${dl.water||0}/${g.water}ml\n📝 筆記：${dl.recoveryNote||'無'}`; try{ await navigator.clipboard.writeText(txt); toast('已複製今日摘要 📋'); }catch(_){} };
       document.getElementById('open-goal-modal-btn').onclick=()=>{ document.getElementById('goal-protein').value=appState.goals.protein; document.getElementById('goal-calories').value=appState.goals.calories; document.getElementById('goal-fiber').value=appState.goals.fiber; document.getElementById('goal-water').value=appState.goals.water; document.getElementById('goal-modal').classList.add('open'); };
       document.getElementById('goal-settings-form').onsubmit=e=>{ e.preventDefault(); appState.goals={ protein:Number(document.getElementById('goal-protein').value)||85, calories:Number(document.getElementById('goal-calories').value)||1650, fiber:Number(document.getElementById('goal-fiber').value)||25, water:Number(document.getElementById('goal-water').value)||2000 }; appState.goalsUpdatedAt=Date.now(); persist(true); renderAll(); document.getElementById('goal-modal').classList.remove('open'); toast('目標已更新'); };
-      const openSync=()=>{ document.getElementById('sync-endpoint-input').value=syncConfig.endpoint||''; document.getElementById('sync-passcode-input').value=syncConfig.passcode||''; updateSyncUI(); document.getElementById('sync-modal').classList.add('open'); };
+      const openSync=()=>{ document.getElementById('sync-endpoint-input').value=syncConfig.endpoint||''; document.getElementById('sync-passcode-input').value=syncConfig.passcode||''; document.getElementById('sync-include-photos').checked=syncConfig.includePhotos!==false; document.getElementById('gemini-api-key-input').value=aiConfig.apiKey||''; updateSyncUI(); document.getElementById('sync-modal').classList.add('open'); };
       document.getElementById('open-sync-modal-btn').onclick=openSync; document.getElementById('mobile-sync-btn').onclick=openSync;
-      document.getElementById('cloud-sync-form').onsubmit=e=>{ e.preventDefault(); const ep=document.getElementById('sync-endpoint-input').value.trim(); if(!ep)return; syncConfig={endpoint:ep, passcode:document.getElementById('sync-passcode-input').value.trim()}; localStorage.setItem(SYNC_KEY,JSON.stringify(syncConfig)); syncWithCloud('both',false); };
+      document.getElementById('cloud-sync-form').onsubmit=e=>{ e.preventDefault(); const ep=document.getElementById('sync-endpoint-input').value.trim(); if(!ep)return; syncConfig={endpoint:ep, passcode:document.getElementById('sync-passcode-input').value.trim(), includePhotos:document.getElementById('sync-include-photos').checked}; localStorage.setItem(SYNC_KEY,JSON.stringify(syncConfig)); syncWithCloud('both',false); };
       document.getElementById('manual-sync-now-btn').onclick=()=>syncWithCloud('both',false);
       document.getElementById('disconnect-sync-btn').onclick=()=>{ syncConfig={}; localStorage.setItem(SYNC_KEY,'{}'); lastSyncedAt=null; updateSyncUI(); toast('已中斷雲端同步'); };
-      document.getElementById('copy-pairing-link-btn').onclick=async()=>{ const b64=btoa(unescape(encodeURIComponent(JSON.stringify({e:syncConfig.endpoint,p:syncConfig.passcode||''})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); const url=location.href.split('#')[0]+'#sync='+b64; try{ await navigator.clipboard.writeText(url); toast('已複製綁定連結！貼到 LINE 用手機點開即可 📲'); }catch(_){} };
-      document.getElementById('generate-sync-code-btn').onclick=async()=>{ const c='EVA3:'+btoa(unescape(encodeURIComponent(JSON.stringify(appState)))); document.getElementById('sync-code-textarea').value=c; try{ await navigator.clipboard.writeText(c); toast('已複製同步碼 💬'); }catch(_){} };
+      document.getElementById('save-ai-settings-btn').onclick=()=>{ aiConfig={ apiKey:document.getElementById('gemini-api-key-input').value.trim() }; localStorage.setItem(AI_KEY, JSON.stringify(aiConfig)); updateSyncUI(); toast('AI Key 已儲存於本機 🤖'); };
+      document.getElementById('copy-pairing-link-btn').onclick=async()=>{ const b64=btoa(unescape(encodeURIComponent(JSON.stringify({e:syncConfig.endpoint,p:syncConfig.passcode||'',ph:syncConfig.includePhotos!==false?1:0})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); const url=location.href.split('#')[0]+'#sync='+b64; try{ await navigator.clipboard.writeText(url); toast('已複製綁定連結！貼到 LINE 用手機點開即可 📲'); }catch(_){} };
+      document.getElementById('generate-sync-code-btn').onclick=async()=>{ const c='EVA3:'+btoa(unescape(encodeURIComponent(JSON.stringify(stripPhotos(appState))))); document.getElementById('sync-code-textarea').value=c; try{ await navigator.clipboard.writeText(c); toast('已複製同步碼 💬'); }catch(_){} };
       document.getElementById('apply-sync-code-btn').onclick=()=>{ try{ const r=document.getElementById('sync-code-textarea').value.trim(); const inc=JSON.parse(decodeURIComponent(escape(atob(r.startsWith('EVA3:')?r.slice(5):r)))); appState=mergeStates(appState,inc); persist(true); renderAll(); toast('已合併同步碼紀錄 ✨'); }catch(_){ toast('格式錯誤'); } };
       document.getElementById('export-csv-btn').onclick=()=>{ const rows=[['日期','熱量','蛋白質','纖維','溫開水','筆記'].join(',')]; Object.keys(appState.logs).sort().reverse().forEach(d=>{ const l=appState.logs[d],t=calcTotals(l); rows.push([d,t.kcal,t.protein,t.fiber,l.water||0,`"${(l.recoveryNote||'').replace(/"/g,'""')}"`].join(',')); }); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\n')],{type:'text/csv;charset=utf-8;'})); a.download=`Eva術後紀錄_${fmtDate(new Date())}.csv`; a.click(); };
       document.getElementById('open-history-btn').onclick=()=>{ const tb=document.getElementById('history-table-body'); tb.innerHTML=''; Object.keys(appState.logs).sort().reverse().forEach(d=>{ const l=appState.logs[d],t=calcTotals(l),tr=document.createElement('tr'); tr.innerHTML=`<td style="padding:7px;"><strong>${d}</strong></td><td>${t.protein}g</td><td>${t.kcal}</td><td>${t.fiber}g</td><td>${l.water||0}ml</td><td>${t.count}</td>`; tr.onclick=()=>{ currentDateStr=d; document.getElementById('history-modal').classList.remove('open'); renderAll(); }; tb.appendChild(tr); }); document.getElementById('history-modal').classList.add('open'); };
